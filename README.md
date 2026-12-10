@@ -2,7 +2,7 @@
 
 An English and Chinese proof atlas for people who read code. Open a result, inspect its mathematical scope, and follow a declaration back to the exact Lean source revision.
 
-[Browse ProofWalk](https://hanyullai.github.io/ProofWalk/)
+[Browse ProofWalk](https://ai4anything-lab.github.io/ProofWalk/)
 
 ## Collection
 
