@@ -36,7 +36,7 @@ function detail(node, url) {
 function pick(i, focus=false) {
   chosen=i;stage=-1;
   document.querySelectorAll('.step').forEach(b=>b.setAttribute('aria-pressed','false'));
-  document.querySelectorAll('.node').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===i)));
+  document.querySelectorAll('#graph .node').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===i)));
   detail(active.nodes[i],active.url);
   if (focus && matchMedia('(max-width:640px)').matches) byId('codeTitle').scrollIntoView({block:'start'});
 }
