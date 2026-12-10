@@ -1,0 +1,50 @@
+{
+  "erdos-397": {
+    "url": "https://gist.github.com/40d68cfa9de9f43eece07ff4fdc3b0ef.git",
+    "commit": "0ce5a3ce059ace0d496cb3f9a749647430028fc4"
+  },
+  "erh-totally-real": {
+    "url": "https://github.com/AxiomMath/erh-totally-real.git",
+    "commit": "c578e9b1b80b7d649bde82eb8f0ff02d176ae301"
+  },
+  "formal-quantum-computation": {
+    "url": "https://github.com/google-deepmind/formal-quantum-computation.git",
+    "commit": "a88de8ff65d78af564b2373088ca369dc95f6547"
+  },
+  "navier-stokes": {
+    "url": "https://github.com/openai/NavierStokesAndEuler.git",
+    "commit": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd"
+  },
+  "openai-math": {
+    "url": "https://github.com/openai/math.git",
+    "commit": "3344da59991ed94f9ba711217b29c1d760badfa6"
+  },
+  "riemann-original": {
+    "url": "https://github.com/leanprover-community/riemann-hypothesis.git",
+    "commit": "40e56bab026552e089d7afcfeff08d2defb9c005"
+  },
+  "riemann-short": {
+    "url": "https://github.com/lsernau/grh-lean.git",
+    "commit": "72fead102f663d5c7a407964a13dc0cf9d977207"
+  },
+  "yang-mills": {
+    "url": "https://github.com/yang-mills-group/YM.git",
+    "commit": "319ecd5274241200b27bb5b143a59133fd670ea6"
+  },
+  "yang-mills-november": {
+    "url": "https://github.com/yang-mills-group/OpenAI-YM-20261104.git",
+    "commit": "c1bb5a5566b2bad9d593980d470439f815895317"
+  },
+  "pfr": {
+    "url": "https://github.com/teorth/pfr.git",
+    "commit": "33488bffbe72da5f8939701e89d1ccc0d6954ce6"
+  },
+  "sphere-eversion": {
+    "url": "https://github.com/leanprover-community/sphere-eversion.git",
+    "commit": "33ab3d626854a0f0f04ed5772e3102d652e96475"
+  },
+  "signal": {
+    "url": "https://github.com/google-deepmind/code-verification.git",
+    "commit": "8c8d371f1962ac73435c8eb148678991f5c3470d"
+  }
+}

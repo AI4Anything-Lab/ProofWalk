@@ -1,0 +1,48 @@
+[submodule "erdos-397"]
+	path = sources/erdos-397
+	url = https://gist.github.com/40d68cfa9de9f43eece07ff4fdc3b0ef.git
+	shallow = true
+[submodule "erh-totally-real"]
+	path = sources/erh-totally-real
+	url = https://github.com/AxiomMath/erh-totally-real.git
+	shallow = true
+[submodule "formal-quantum-computation"]
+	path = sources/formal-quantum-computation
+	url = https://github.com/google-deepmind/formal-quantum-computation.git
+	shallow = true
+[submodule "navier-stokes"]
+	path = sources/navier-stokes
+	url = https://github.com/openai/NavierStokesAndEuler.git
+	shallow = true
+[submodule "openai-math"]
+	path = sources/openai-math
+	url = https://github.com/openai/math.git
+	shallow = true
+[submodule "riemann-original"]
+	path = sources/riemann-original
+	url = https://github.com/leanprover-community/riemann-hypothesis.git
+	shallow = true
+[submodule "riemann-short"]
+	path = sources/riemann-short
+	url = https://github.com/lsernau/grh-lean.git
+	shallow = true
+[submodule "yang-mills"]
+	path = sources/yang-mills
+	url = https://github.com/yang-mills-group/YM.git
+	shallow = true
+[submodule "yang-mills-november"]
+	path = sources/yang-mills-november
+	url = https://github.com/yang-mills-group/OpenAI-YM-20261104.git
+	shallow = true
+[submodule "pfr"]
+	path = sources/pfr
+	url = https://github.com/teorth/pfr.git
+	shallow = true
+[submodule "sphere-eversion"]
+	path = sources/sphere-eversion
+	url = https://github.com/leanprover-community/sphere-eversion.git
+	shallow = true
+[submodule "signal"]
+	path = sources/signal
+	url = https://github.com/google-deepmind/code-verification.git
+	shallow = true
