@@ -46,6 +46,7 @@ function selectStage(i,focus=false) {
   document.querySelectorAll('.step').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
   if(focus && matchMedia('(max-width:640px)').matches) byId('codeTitle').scrollIntoView({block:'start'});
 }
+let releaseFlow;
 function renderReader() {
   byId('area').textContent=active.area[lang]+'  /  '+active.sha.slice(0,8);
   byId('title').textContent=active.title[lang];byId('intro').textContent=active.intro[lang];
@@ -60,6 +61,7 @@ function renderReader() {
     }
   }
   const walk=byId('walk');walk.replaceChildren();
+  releaseFlow=renderProofFlow(walk,active);
   if(active===collection[0]){
     walk.append(element('h2',t('Walk the final argument','沿着最后一步推理')));
     const strip=element('div',undefined,'steps');
@@ -83,6 +85,7 @@ function renderReader() {
   if (stage>=0 && active===collection[0]) selectStage(stage); else pick(chosen);
 }
 function render(){
+  releaseFlow?.();
   document.documentElement.lang=lang?'zh-CN':'en';
   label('language','中文','English');label('navlib','Library','证明库');
   label('feature','Featured proof  /  Analytic number theory','精选证明  /  解析数论');
