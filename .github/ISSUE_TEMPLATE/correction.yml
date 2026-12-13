@@ -1,0 +1,23 @@
+name: Report a mathematical or source issue
+description: Flag a missing hypothesis, a misleading arrow, a translation, or a source mismatch.
+title: "[Correction] "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: ProofWalk link or theorem name
+      description: The Share button captures your selected step.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What needs to change?
+      description: Include the affected wording, branch or Lean lines and your reasoning. English and Chinese are both welcome.
+    validations:
+      required: true
+  - type: input
+    id: citation
+    attributes:
+      label: Source or paper
+      description: A fixed commit and line range help us check the correction.

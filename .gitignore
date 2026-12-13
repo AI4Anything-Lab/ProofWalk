@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+*.py[cod]
+test-results/
+.DS_Store
+.proofwalk-sources/
+/ProofWalk-offline.zip

@@ -1,0 +1,983 @@
+/* The landing page and the shared canvas player */
+body:not(.reading) {
+  background:
+    radial-gradient(ellipse 56% 530px at 74% 355px, #15214980, transparent),
+    radial-gradient(ellipse 38% 440px at 35% 288px, #08414b35, transparent), var(--paper);
+}
+.site-header {
+  border-color: #b4d8ff1c;
+}
+.site-header .brand {
+  font-weight: 800;
+  font-size: 23px;
+}
+.site-header nav {
+  color: #ced9eb;
+  font-weight: 550;
+}
+.github-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.github-link span {
+  color: #8e9db9;
+}
+.language {
+  border-radius: 20px;
+}
+.button {
+  font-weight: 700;
+  white-space: pre;
+  border-radius: 8px;
+  transition:
+    box-shadow 0.25s,
+    background 0.25s;
+}
+.button.primary:hover {
+  box-shadow: 0 0 25px #57fdd339;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  align-items: center;
+  padding: 26px 0 18px;
+}
+.hero-copy {
+  padding-left: 1.4vw;
+  position: relative;
+  z-index: 1;
+}
+.hero-copy .eyebrow,
+.demo-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 2.1px;
+  margin-bottom: 23px;
+}
+.live-dot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  box-shadow:
+    0 0 16px #5bffdb,
+    0 0 0 5px #4fffd314;
+}
+.hero h1 {
+  font-size: clamp(68px, 6.85vw, 112px);
+  font-weight: 700;
+  line-height: 1.01;
+  letter-spacing: -0.057em;
+  word-spacing: 0.035em;
+  margin: 0 0 24px;
+}
+.hero em {
+  font:
+    italic 1.17em/0.97 Instrument,
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  background: linear-gradient(108deg, #85ffbf 6%, #63f3ed 45%, #a399ff 99%);
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.055em;
+}
+.hero-intro {
+  font-size: clamp(15px, 1.17vw, 18px);
+  color: #b2c1d9;
+  max-width: min(405px, 90%);
+  margin-bottom: 28px;
+}
+.hero-actions {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+.hero-actions .button {
+  min-height: 49px;
+  font-size: 14px;
+  padding: 12px 23px;
+}
+.button.secondary {
+  border-color: #34435b;
+  background: #121b2d8f;
+  color: #e6edff;
+}
+.button.secondary:hover {
+  border-color: #85fcd4;
+}
+.hero-stats {
+  display: flex;
+  margin-top: 38px;
+  gap: 25px;
+}
+.hero-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hero-stats div + div {
+  padding-left: 25px;
+  border-left: 1px solid var(--line);
+}
+.hero-stats strong {
+  font-size: 23px;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+.hero-stats span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.resume {
+  display: inline-block;
+  color: var(--green);
+  font-size: 12px;
+  margin-top: 18px;
+}
+html[lang='zh-CN'] .hero h1 {
+  font-size: clamp(50px, 5.48vw, 87px);
+  line-height: 1.16;
+  letter-spacing: -0.05em;
+}
+html[lang='zh-CN'] .hero em {
+  font-family: var(--sans);
+  font-size: 1.03em;
+  font-weight: 780;
+  font-style: normal;
+}
+html[lang='zh-CN'] .hero-intro {
+  letter-spacing: 0.04em;
+  line-height: 1.9;
+}
+#sky-stage {
+  min-width: 0;
+}
+#observatory {
+  position: relative;
+  isolation: isolate;
+  --accent: var(--green);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#observatory::before {
+  content: '';
+  inset: 0 0 3%;
+  position: absolute;
+  z-index: -1;
+  background-image:
+    linear-gradient(#6ba4ff15 1px, transparent 1px), linear-gradient(90deg, #6ba4ff15 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse closest-side, #000 20%, transparent 100%);
+}
+#observatory[data-scene='erdos'] {
+  --accent: #ffb080;
+}
+#observatory[data-scene='pfr'] {
+  --accent: var(--lime);
+}
+#plot {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5/3;
+  cursor: grab;
+  touch-action: pan-y;
+  display: block;
+  flex: none;
+}
+#plot:active {
+  cursor: grabbing;
+}
+#plot-bar {
+  width: 94%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+  margin-bottom: -14px;
+}
+#plot-title {
+  font:
+    italic 23px Georgia,
+    serif;
+  color: #d6e0ff;
+}
+.plot-tools {
+  display: flex;
+  gap: 6px;
+}
+.plot-tools button {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #101a2d99;
+  color: #b4c1d9;
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+}
+.plot-tools button:hover,
+#plot-action:hover,
+#plot-vectors button:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+#plot-deck {
+  width: min(83%, 626px);
+  position: relative;
+  min-height: 114px;
+}
+#plot-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  color: var(--accent);
+  padding: 6px 8px 6px 17px;
+  border-radius: 12px;
+  border: 1px solid #354668;
+  background: linear-gradient(105deg, #122239cd, #131a33c9);
+  box-shadow: 0 8px 28px #01061069;
+}
+#plot-slider {
+  flex: 1;
+  min-width: 40px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+#plot-controls output,
+#plot-equation {
+  font: 14px var(--mono);
+  white-space: pre;
+}
+#plot-action {
+  min-height: 34px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #a0b9ff14;
+  padding: 5px 13px;
+  color: #e1eaff;
+  font-weight: 650;
+  font-size: 12px;
+}
+#plot-action[aria-pressed='true'] {
+  color: #ffaca9;
+}
+#plot-note {
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+  text-align: center;
+}
+#plot-equation {
+  flex-basis: 100%;
+  text-align: center;
+  padding-bottom: 6px;
+}
+#plot-vectors {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 3px;
+  width: 100%;
+  padding: 0 9px 5px 0;
+}
+#plot-vectors button {
+  min-height: 27px;
+  border-radius: 5px;
+  font: 12px var(--mono);
+  padding: 0;
+  color: var(--muted);
+}
+#plot-vectors .sum {
+  background: #473471;
+  color: #e9d4ff;
+}
+#plot-vectors button[aria-pressed='true'] {
+  background: var(--green);
+  color: var(--paper);
+}
+#plot-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin: 0 0 60px;
+}
+#plot-tabs button {
+  --color: 115 248 211;
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 14px;
+  background: linear-gradient(112deg, rgb(var(--color) / 0.07), #0e1525 70%);
+  padding: 12px 20px 12px 6px;
+  gap: 12px;
+  text-align: left;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+#plot-tabs button:nth-child(2) {
+  --color: 255 168 122;
+}
+#plot-tabs button:nth-child(3) {
+  --color: 192 155 255;
+}
+#plot-tabs canvas {
+  width: 31%;
+  aspect-ratio: 5/3;
+  height: auto;
+}
+#plot-tabs small {
+  font: 11px/1.5 var(--mono);
+  white-space: pre;
+  color: rgb(var(--color));
+  display: block;
+}
+#plot-tabs strong {
+  display: block;
+  font-size: clamp(16px, 1.4vw, 22px);
+  letter-spacing: -0.03em;
+  margin-top: 5px;
+}
+#plot-tabs i {
+  margin-left: auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #495871;
+  flex: none;
+}
+#plot-tabs button:hover,
+#plot-tabs button[aria-pressed='true'] {
+  border-color: rgb(var(--color) / 0.68);
+  background: linear-gradient(115deg, rgb(var(--color) / 0.15), #0c1926);
+  box-shadow:
+    0 0 28px rgb(var(--color) / 0.055),
+    inset 0 0 25px rgb(var(--color) / 0.04);
+}
+#plot-tabs button[aria-pressed='true'] i {
+  background: rgb(var(--color));
+  box-shadow: 0 0 16px rgb(var(--color) / 0.75);
+  border: none;
+}
+#theater-nav {
+  display: none;
+}
+body:has(#theater[open]) {
+  overflow: hidden;
+}
+#theater {
+  margin: 0;
+  padding: 20px;
+  border: 0;
+  border-radius: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  background: radial-gradient(ellipse at 50% 40%, #111d3a, #070b15 72%);
+}
+#theater[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: safe center;
+}
+#theater #observatory {
+  width: min(100%, max(480px, calc((100dvh - 280px) * 1.6667)));
+  min-width: 0;
+}
+#theater-nav {
+  justify-content: center;
+  margin-top: 20px;
+  gap: 12px;
+}
+#theater[open] #theater-nav {
+  display: flex;
+}
+#theater-nav button {
+  border-radius: 9px;
+  padding: 6px 17px;
+  font-size: 13px;
+}
+#theater-nav button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+#theater #plot-title:before {
+  content: 'ProofWalk   /   ';
+  white-space: pre;
+  font:
+    700 18px Manrope,
+    sans-serif;
+  color: var(--accent);
+}
+#theater #plot {
+  touch-action: none;
+}
+.hero-demo {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 5vw;
+  padding: 42px 4vw;
+  margin-bottom: 56px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: linear-gradient(105deg, #0e1626, #0a101e);
+}
+.demo-top {
+  justify-content: space-between;
+}
+.demo-index {
+  font: 12px var(--mono);
+}
+.demo-text h2 {
+  font-size: clamp(30px, 2.8vw, 44px);
+  line-height: 1.19;
+  letter-spacing: -0.04em;
+  margin-bottom: 18px;
+}
+#demo-scope,
+.hero-caption p {
+  line-height: 1.8;
+  font-size: 14px;
+  color: var(--muted);
+}
+.hero-caption {
+  border-left: 2px solid var(--green);
+  padding: 3px 0 3px 18px;
+  margin: 24px 0;
+}
+.hero-caption > span {
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 700;
+}
+.hero-caption p {
+  margin: 5px 0 0;
+}
+.demo-bottom {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.demo-bottom a:hover {
+  color: var(--green);
+}
+.hero-graph {
+  height: clamp(340px, 34vw, 485px);
+}
+@media (max-width: 1190px) {
+  .hero-copy {
+    padding: 0;
+  }
+  .hero h1 {
+    font-size: 6.8vw;
+  }
+  .hero-actions .button {
+    font-size: 13px;
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+  .hero-stats {
+    gap: 15px;
+    margin-top: 26px;
+  }
+  .hero-stats div + div {
+    padding-left: 15px;
+  }
+  #plot-tabs button {
+    gap: 6px;
+    padding: 10px 15px 10px 2px;
+  }
+  #plot-tabs small {
+    font-size: 10px;
+  }
+  #plot-deck {
+    width: 93%;
+  }
+}
+@media (max-width: 940px) {
+  .hero-stats {
+    gap: 10px;
+  }
+  .hero-stats div + div {
+    padding-left: 10px;
+  }
+  .hero-stats span {
+    font-size: 9px;
+  }
+  .hero-intro {
+    font-size: 13px;
+  }
+  .hero-actions {
+    gap: 7px;
+  }
+  .hero-actions .button {
+    font-size: 12px;
+    padding: 8px 11px;
+  }
+  html[lang='zh-CN'] .hero h1 {
+    font-size: 5.8vw;
+  }
+  #plot-tabs i {
+    display: none;
+  }
+  #plot-tabs small {
+    font-size: 9px;
+    white-space: normal;
+  }
+  #plot-controls {
+    gap: 7px;
+  }
+  .hero-demo {
+    gap: 20px;
+    padding: 25px;
+  }
+}
+@media (max-width: 750px) {
+  .hero {
+    grid-template-columns: 100%;
+    gap: 22px;
+    padding: 25px 0 14px;
+  }
+  .hero-copy {
+    text-align: center;
+  }
+  .hero-copy .eyebrow,
+  .hero-actions {
+    justify-content: center;
+  }
+  .hero-copy .eyebrow {
+    font-size: 9px;
+    margin-bottom: 13px;
+  }
+  .hero h1 {
+    font-size: clamp(51px, 14vw, 78px);
+    margin-bottom: 13px;
+  }
+  html[lang='zh-CN'] .hero h1 {
+    font-size: clamp(40px, 11vw, 58px);
+  }
+  .hero-intro {
+    margin: 0 auto 15px;
+    max-width: 390px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .hero-actions .button {
+    font-size: 12px;
+    min-height: 40px;
+    padding: 10px 17px;
+  }
+  .hero-stats {
+    display: none;
+  }
+  #plot-bar {
+    width: 100%;
+    margin-bottom: 0;
+  }
+  #plot-title {
+    font-size: 18px;
+  }
+  #observatory::before {
+    inset: 0;
+  }
+  #plot-deck {
+    width: 100%;
+    min-height: 0;
+  }
+  #plot-controls {
+    padding: 5px 6px 5px 9px;
+  }
+  #plot-action {
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+  #plot-controls output,
+  #plot-equation {
+    font-size: 11px;
+    white-space: normal;
+  }
+  #plot-note {
+    font-size: 10px;
+    margin-top: 7px;
+  }
+  #plot-vectors {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  #plot-tabs {
+    gap: 6px;
+    margin-bottom: 29px;
+  }
+  #plot-tabs button {
+    flex-direction: column;
+    padding: 4px 2px 10px;
+    align-items: center;
+    gap: 0;
+    text-align: center;
+    border-radius: 10px;
+  }
+  #plot-tabs canvas {
+    width: 82%;
+    max-width: 120px;
+  }
+  #plot-tabs small {
+    display: none;
+  }
+  #plot-tabs strong {
+    font-size: clamp(10px, 2.9vw, 15px);
+    margin-top: 2px;
+  }
+  #theater #plot-title:before {
+    display: none;
+  }
+  #theater-nav {
+    gap: 5px;
+  }
+  #theater-nav button {
+    font-size: 11px;
+    padding: 5px;
+  }
+  .hero-demo {
+    grid-template-columns: 100%;
+    padding: 22px 16px;
+    margin-bottom: 30px;
+  }
+  .demo-text h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+  }
+  #demo-scope,
+  .hero-caption p {
+    font-size: 12px;
+  }
+  .hero-graph {
+    height: clamp(225px, 69vw, 360px);
+  }
+  .demo-top,
+  .hero-caption {
+    margin: 0 0 14px;
+  }
+  .demo-bottom {
+    font-size: 12px;
+  }
+}
+@media (forced-colors: active) {
+  .hero em {
+    color: CanvasText;
+  }
+}
+
+@media (min-width: 1000px) and (max-height: 825px) {
+  .site-header {
+    padding-block: 14px;
+  }
+  .hero {
+    padding-block: 18px 8px;
+  }
+  .hero h1 {
+    font-size: min(6.8vw, 12vh);
+  }
+  #sky-stage {
+    display: flex;
+    justify-content: center;
+  }
+  #sky-stage #observatory {
+    width: min(100%, max(580px, calc(166.6vh - 615px)));
+  }
+  #plot-tabs button {
+    padding-block: 7px;
+  }
+  #plot-deck {
+    min-height: 108px;
+  }
+  .hero-stats {
+    margin-top: 26px;
+  }
+}
+@media (max-width: 360px) {
+  .site-header .brand {
+    font-size: 19px;
+  }
+  .site-header nav {
+    gap: 9px;
+  }
+  #plot-title {
+    font-size: 15px;
+  }
+  .plot-tools button {
+    width: 32px;
+    min-height: 32px;
+  }
+}
+#watch-film {
+  color: var(--green);
+  border-color: #63ffd657;
+  background: linear-gradient(115deg, #15504c55, #10213c66);
+}
+#watch-film::before {
+  content: '';
+  display: block;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  width: 0.81em;
+  height: 0.92em;
+  margin-right: -0.72em;
+}
+#theater #plot-share {
+  display: none;
+}
+@media (max-width: 750px) {
+  .site-header nav a[data-i18n='library'] {
+    display: block;
+  }
+  .site-header nav .github-link {
+    font-size: 0;
+    gap: 0;
+  }
+  .github-link span {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .hero-actions .button {
+    padding-inline: 11px;
+  }
+  .site-header nav {
+    gap: 9px;
+  }
+}
+
+#watch-film:hover {
+  background: #57ffe52e;
+}
+
+body:has(#film[open]) {
+  overflow: hidden;
+}
+#film {
+  --tone: var(--green);
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  padding: 24px 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse at 50% 37%, #162443, #070b15 69%);
+}
+#film[data-shot='1'] {
+  --tone: #ffb485;
+}
+#film[data-shot='2'] {
+  --tone: #c9aaff;
+}
+#film[open] {
+  display: grid;
+  place-items: safe center;
+  grid-template-columns: minmax(0, 1fr);
+}
+.film-stage {
+  width: min(94%, max(460px, calc(166.6dvh - 658px)));
+  text-align: center;
+}
+.film-head,
+.film-player {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  justify-content: space-between;
+}
+.film-head b {
+  font-size: 22px;
+  letter-spacing: -0.05em;
+}
+.film-head strong {
+  color: var(--tone);
+  font-size: 18px;
+}
+#film-dismiss {
+  font-size: 23px;
+  width: 44px;
+  border-radius: 50%;
+}
+#film-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+#film-readout {
+  font: clamp(13px, 1.5vw, 23px) var(--mono);
+  color: var(--tone);
+  margin: 10px 0 17px;
+  white-space: pre-wrap;
+}
+#film-caption strong {
+  font-size: clamp(18px, 2.1vw, 30px);
+  line-height: 1.4;
+}
+#film-note {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.film-player {
+  padding: 18px 0 0;
+  margin: 24px auto 0;
+  border-top: 1px solid var(--line);
+  font: 13px var(--sans);
+}
+.film-player button {
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+#film-close {
+  color: var(--paper);
+  background: var(--tone);
+}
+#film-seek {
+  flex: 1;
+  min-width: 40px;
+  accent-color: var(--tone);
+}
+#film-time {
+  font: 12px var(--mono);
+}
+@media (max-width: 620px) {
+  #plot-title {
+    font-size: 14px;
+  }
+  .plot-tools {
+    gap: 3px;
+  }
+  .film-head,
+  .film-player {
+    gap: 7px;
+  }
+  .film-head b {
+    font-size: 16px;
+  }
+  .film-head strong {
+    font-size: 15px;
+  }
+  #film-canvas {
+    margin: 15px 0;
+  }
+  #film-note {
+    font-size: 12px;
+  }
+  #film-caption {
+    min-height: 87px;
+  }
+  .film-player button {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  #film-time {
+    font-size: 10px;
+  }
+}
+
+#film-question {
+  font-size: clamp(19px, 2.8vw, 38px);
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  margin: 8px auto 0;
+  text-wrap: balance;
+}
+
+#film-caption {
+  text-wrap: balance;
+}
+#film-toggle {
+  min-width: 5.4em;
+}
+#film-time {
+  white-space: nowrap;
+}
+@media (max-width: 620px) {
+  #film {
+    padding: 10px 0;
+  }
+  #film-canvas {
+    margin: 8px 0;
+  }
+  #film-readout {
+    font-size: clamp(11px, 3.3vw, 15px);
+    margin: 5px 0 12px;
+  }
+  .film-player {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .film-player button {
+    padding-inline: 6px;
+  }
+}
+@media (max-height: 645px) and (min-width: 510px) {
+  #film {
+    padding: 6px 0;
+  }
+  .film-stage {
+    display: grid;
+    width: 96%;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto 1fr auto;
+    align-items: center;
+    column-gap: 14px;
+  }
+  .film-head,
+  .film-player {
+    grid-column: 1/-1;
+    gap: 8px;
+  }
+  .film-head b,
+  .film-head strong {
+    font-size: 15px;
+  }
+  #film-canvas {
+    grid-row: 2/5;
+    width: min(100%, calc(166.6dvh - 195px));
+    justify-self: center;
+    margin: 0;
+  }
+  #film-question {
+    font-size: clamp(15px, 2.6vw, 24px);
+    align-self: end;
+  }
+  #film-readout {
+    margin: 10px 0;
+    font-size: clamp(11px, 1.65vw, 17px);
+  }
+  #film-caption {
+    align-self: start;
+    min-height: 0;
+  }
+  #film-caption strong {
+    font-size: clamp(13px, 1.8vw, 18px);
+  }
+  #film-note {
+    font-size: clamp(11px, 1.45vw, 14px);
+    margin-top: 6px;
+  }
+  .film-player {
+    margin: 6px 0 0;
+    padding-top: 5px;
+  }
+}

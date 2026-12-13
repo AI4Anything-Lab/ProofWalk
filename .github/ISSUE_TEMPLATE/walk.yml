@@ -1,0 +1,21 @@
+name: Suggest a proof walk
+description: Propose a question, a Lean declaration and a way to explore it.
+title: "[Walk] "
+body:
+  - type: input
+    id: question
+    attributes:
+      label: What question should the reader be able to answer?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Lean declaration or upstream repository
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could a reader explore it?
+      description: A key assumption, a surprise in the proof, or an interactive example is a good start.

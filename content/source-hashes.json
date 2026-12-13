@@ -1,0 +1,58 @@
+{
+  "riemann-short/grh/src/New/Main.lean": {
+    "sha256": "0a0108d5beb6d534c71d710c2dcd7c6756705bdac2335492da2657be756428ca",
+    "revision": "72fead102f663d5c7a407964a13dc0cf9d977207"
+  },
+  "erdos-397/397.lean": {
+    "sha256": "2177cb9f2734d28d735f81f4f0cd309fadc7440ec7c8eec99d8440a092e2f3e5",
+    "revision": "0ce5a3ce059ace0d496cb3f9a749647430028fc4"
+  },
+  "pfr/PFR/Main.lean": {
+    "sha256": "4d0b32eaba55693d79648ca3200fbb1e1510800e768e29477acd8e6c20710977",
+    "revision": "33488bffbe72da5f8939701e89d1ccc0d6954ce6"
+  },
+  "sphere-eversion/SphereEversion/Local/SphereEversion.lean": {
+    "sha256": "1c1e256676ca637316adb862e7c19aaee0015178cea3974a05e2780c1577c331",
+    "revision": "33ab3d626854a0f0f04ed5772e3102d652e96475"
+  },
+  "navier-stokes/NavierStokes/ComparatorSolution.lean": {
+    "sha256": "52950d5d618a8d34c9bfbdb16641c81c276e97b6d7fd2a76c08577353f0b0227",
+    "revision": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd"
+  },
+  "yang-mills/submissions/openai-20261028/submission/Solution.lean": {
+    "sha256": "1838214ba7159a2babe703000cfd9c43905fb909c1f27b73c46aae48c11ece24",
+    "revision": "319ecd5274241200b27bb5b143a59133fd670ea6"
+  },
+  "yang-mills-november/lean/Comparators/Existence/Solution.lean": {
+    "sha256": "15d6ed5f8a92687a39e24667b2ed818e5dc3bb03d674d5cc13ebc2d0b41a6c4b",
+    "revision": "c1bb5a5566b2bad9d593980d470439f815895317"
+  },
+  "openai-math/lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean": {
+    "sha256": "0e00b8b1eae7c30378e20f26cc875f502210b4a31a374970be5b0afd633e508d",
+    "revision": "3344da59991ed94f9ba711217b29c1d760badfa6"
+  },
+  "openai-math/lean/OAI/Algorithms/SubexponentialSAT/SqrtLogSpace/Final.lean": {
+    "sha256": "040360a8465957622d934e5f1bb4f2cce8dab950e78f52033fbf70da493184f5",
+    "revision": "3344da59991ed94f9ba711217b29c1d760badfa6"
+  },
+  "erh-totally-real/main.lean": {
+    "sha256": "40d6aaf25e00d9954ff88e741a4f923e99b6d0f03400c6c8c7ed0746251a4f62",
+    "revision": "c578e9b1b80b7d649bde82eb8f0ff02d176ae301"
+  },
+  "formal-quantum-computation/QuantumComputationDiscoveries/Algorithms/Grover/Solution/FindAny.lean": {
+    "sha256": "d12f185b665c1c1a99997d06e5db42b2d5d7b1cc383148b3d3b3f5f07b38a230",
+    "revision": "a88de8ff65d78af564b2373088ca369dc95f6547"
+  },
+  "signal/Computational/Theorems/Main.lean": {
+    "sha256": "e21abff53f85807b264cf60ba7e79b2b4171c45b8b75cd93f58e3c90306e518a",
+    "revision": "8c8d371f1962ac73435c8eb148678991f5c3470d"
+  },
+  "riemann-original/src/Main.lean": {
+    "sha256": "017645ca448f2fd1f6fd5c4c2cb2c6e96e472725be13f6e180ca6e1574360939",
+    "revision": "40e56bab026552e089d7afcfeff08d2defb9c005"
+  },
+  "navier-stokes/Euler/Solution.lean": {
+    "sha256": "5dced6caecbfd85d952ff9537e420a85d4f38386e2c655a9c569a21b7139ea4f",
+    "revision": "f9e8bc5b38b6e212696e8a30e3e91517af887bbd"
+  }
+}
